@@ -107,9 +107,10 @@ fetch_sbahn() {
 
 build_sbahn_events() {
   local api_url="$1" input="$2" now="$3" days="$4" wanted="$5" queries="$6" segments="$7" topology="$8"
-  local fetched unknown known station_errors station_ids api_error segment_errors events
+  local unknown known station_errors station_ids api_error segment_errors events
 
   if [ -z "$input" ]; then
+    # Not local: the EXIT trap runs after this function has returned.
     fetched="$(mktemp)"
     trap 'rm -f "$fetched"' EXIT
     fetch_sbahn "$api_url" "$fetched"

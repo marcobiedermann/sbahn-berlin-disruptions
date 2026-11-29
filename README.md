@@ -86,22 +86,10 @@ This queries the live APIs and writes the feed to `/tmp/feed.ics`; import it int
 ## Usage
 
 ```bash
-scripts/build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <label> ...] [--segment <from>><to> ...] [--days <n>] [--now <timestamp>] [--topology <lines.json>] [--input-sbahn-berlin <api-response.json>] [--input-bvg <bvg-response.json>] [--api-url-sbahn-berlin <url>] [--api-url-bvg <url>]
+scripts/build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <label> ...] [--segment <from>><to> ...] [--days <n>] [--now <timestamp>]
 ```
 
-| Flag        | Description                                                                    | Example                                    |
-| ----------- | ------------------------------------------------------------------------------ | ------------------------------------------ |
-| `--input-sbahn-berlin`| Saved API response (JSON); if omitted, the live API is queried                 | `--input-sbahn-berlin tests/fixtures/api-response.json` |
-| `--api-url-sbahn-berlin`| GraphQL endpoint to query when `--input-sbahn-berlin` is absent                             | `--api-url-sbahn-berlin https://api.sbahn.berlin/construction-api/query` |
-| `--output`  | Path of the `.ics` feed to write (required)                                    | `--output calendar.ics`                    |
-| `--station` | Station name; repeatable. At least one `--station`, `--line` or `--segment` is required     | `--station Schöneweide --station Westkreuz` |
-| `--input-bvg` | Saved BVG response (JSON); if omitted, the live BVG API is queried | `--input-bvg tests/fixtures/bvg-response.json` |
-| `--api-url-bvg` | BVG endpoint to query when `--input-bvg` is absent | `--api-url-bvg https://www.bvg.de/disruption-reports-service/disruptions/v1/de` |
-| `--line`    | Line label, case-insensitive; repeatable. `S9` (S-Bahn), `U2` (U-Bahn), `"Tram M10"`, `"Bus 160"` | `--line S9 --line "Bus 160" --line "Bus 163"` |
-| `--segment` | S-Bahn ride `from>to`, undirected; repeatable. Matches every consequence sharing a stretch with it on any line (see below) | `--segment "Schöneweide>Ostkreuz"` |
-| `--topology` | Line topology file for segments (default `data/sbahn-lines.json`) | `--topology tests/fixtures/sbahn-lines.json` |
-| `--days`    | Horizon length in days from now (1 to 14, default `14`)                                 | `--days 7`                                 |
-| `--now`     | UTC timestamp to use as "now" (default: current time), for reproducible runs   | `--now 2026-10-22T12:00:00Z`               |
+The header of [`scripts/build-calendar.sh`](scripts/build-calendar.sh) lists every flag, including the input and endpoint overrides for each operator and `--topology`. `--output` is required, and at least one `--station`, `--line` or `--segment`. `--days` is the horizon, 1 to 14 (default 14). `--now` (a UTC timestamp) makes runs reproducible.
 
 A consequence is included if it affects any given station or any given line (union, each consequence appears once). Pass several stations or lines by repeating the flag.
 

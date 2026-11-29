@@ -28,12 +28,14 @@ jobs:
       - name: Build calendar
         run: |
           args=()
-          IFS=',' read -ra stations <<< "$STATIONS"
-          IFS=',' read -ra lines <<< "$LINES"
-          IFS=',' read -ra segments <<< "$SEGMENTS"
-          for s in "${stations[@]}"; do [ -n "$s" ] && args+=(--station "$(echo "$s" | xargs)"); done
-          for l in "${lines[@]}"; do [ -n "$l" ] && args+=(--line "$(echo "$l" | xargs)"); done
-          for g in "${segments[@]}"; do [ -n "$g" ] && args+=(--segment "$(echo "$g" | xargs)"); done
+          add_args() { # add_args <flag> <comma-separated values>
+            local flag="$1" value
+            IFS=',' read -ra values <<< "$2"
+            for value in "${values[@]}"; do [ -n "$value" ] && args+=("$flag" "$(echo "$value" | xargs)"); done
+          }
+          add_args --station "$STATIONS"
+          add_args --line "$LINES"
+          add_args --segment "$SEGMENTS"
           scripts/build-calendar.sh --output calendar.ics --days "$DAYS" "${args[@]}"
 
       - name: Commit changes
