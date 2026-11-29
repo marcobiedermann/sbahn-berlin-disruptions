@@ -49,7 +49,7 @@ The watchlist is hardcoded in the workflow, so make it yours by forking:
      DAYS: "14"                        # horizon in days, 1 to 14
    ```
 
-   - Stations are S-Bahn only and matched by name (no `S ` prefix needed). Lines use labels like `S9`, `U2`, `Tram M10`, `Bus 160`. A segment (`from>to`) catches every disruption on any line that shares a stretch with that ride, e.g. the S9 replacement service between Baumschulenweg and Treptower Park for `Schöneweide>Ostkreuz`. At least one station, line or segment is required; the lists are combined (union).
+   - Stations are S-Bahn only and matched by name (no `S ` prefix needed). Lines use labels like `S9`, `U2`, `Tram M10`, `Bus 160`. A segment (`from>to`) catches every consequence on any line that shares a stretch with that ride, e.g. the S9 replacement service between Baumschulenweg and Treptower Park for `Schöneweide>Ostkreuz`. At least one station, line or segment is required; the lists are combined (union).
    - Try your values locally first (see [Usage](#usage)): the script reports unknown or ambiguous names and lists suggestions.
 3. **Enable Actions** in the fork's *Actions* tab (scheduled workflows are off in forks by default). Under *Settings → Actions → General → Workflow permissions* choose *Read and write permissions* so the workflow can push `calendar.ics`.
 4. **Run it once:** *Actions → Update calendar → Run workflow*. After that it runs every 30 minutes. Adjust the `cron` line in the workflow to change the frequency.
@@ -109,7 +109,7 @@ Stations are resolved by name, so you never need internal IDs. Matching ignores 
 
 ### Segments
 
-`--segment "Schöneweide>Ostkreuz"` resolves both stations against the committed topology (`data/sbahn-lines.json`: every S-Bahn line with its stations in route order). The ride's stretch is every station pair between them on any line serving both (S8 and S85 here). A consequence matches if its own stretch shares at least one station pair, whatever its line, so the S9 replacement service between Baumschulenweg and Treptower Park counts even though S9 does not stop at Ostkreuz. A disruption that only touches the ride at one station does not match; use `--station` for that. A single stop (`Halt entfällt`) matches if it lies on the ride. A title that names no known station is included with a "Strecke nicht ermittelt" note and a warning on stderr if one of its lines shares track with the ride. Ring lines (S41, S42) use the shorter way round. See [ADR 0004](docs/adr/0004-segments-match-by-shared-stretch.md).
+`--segment "Schöneweide>Ostkreuz"` resolves both stations against the committed topology (`data/sbahn-lines.json`: every S-Bahn line with its stations in route order). The ride's stretch is every station pair between them on any line serving both (S8 and S85 here). A consequence matches if its own stretch shares at least one station pair, whatever its line, so the S9 replacement service between Baumschulenweg and Treptower Park counts even though S9 does not stop at Ostkreuz. A consequence that only touches the ride at one station does not match; use `--station` for that. A single stop (`Halt entfällt`) matches if it lies on the ride. A title that names no known station is included with a "Strecke nicht ermittelt" note and a warning on stderr if one of its lines shares track with the ride. Ring lines (S41, S42) use the shorter way round. See [ADR 0004](docs/adr/0004-segments-match-by-shared-stretch.md).
 
 The topology rarely changes. Refresh it by hand and commit the result:
 

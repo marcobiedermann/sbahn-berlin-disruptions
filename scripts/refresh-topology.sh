@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Regenerates data/sbahn-lines.json: every S-Bahn Berlin line with its stations in route order.
-# Run it by hand when the network changes; the workflow never calls it.
+# Run it by hand when the S-Bahn lines or stations change; the workflow never calls it.
 #
 # Usage: refresh-topology.sh [--output <file>] [--api-url <url>]
 # Each entry is {title, ring, stations}; stations keep the API's prefixed titles ("S+U Pankow").
