@@ -13,8 +13,9 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  # Watchlist: comma-separated station names and line labels (a station covers all its lines).
+  # Watchlist: comma-separated station names, line labels and segments (a station covers all its lines).
   STATIONS: "Schöneweide"
+  SEGMENTS: "Schöneweide>Ostkreuz" # S-Bahn rides "from>to"; any line sharing a stretch of it counts
   LINES: "Bus 160,Bus 163" # comma-separated, e.g. "S9,U2,Tram M10,Bus 160"
   DAYS: "14"
 
@@ -29,8 +30,10 @@ jobs:
           args=()
           IFS=',' read -ra stations <<< "$STATIONS"
           IFS=',' read -ra lines <<< "$LINES"
+          IFS=',' read -ra segments <<< "$SEGMENTS"
           for s in "${stations[@]}"; do [ -n "$s" ] && args+=(--station "$(echo "$s" | xargs)"); done
           for l in "${lines[@]}"; do [ -n "$l" ] && args+=(--line "$(echo "$l" | xargs)"); done
+          for g in "${segments[@]}"; do [ -n "$g" ] && args+=(--segment "$(echo "$g" | xargs)"); done
           scripts/build-calendar.sh --output calendar.ics --days "$DAYS" "${args[@]}"
 
       - name: Commit changes

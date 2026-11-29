@@ -1,0 +1,324 @@
+{
+  "data": {
+    "consequences": [
+      {
+        "id": "1001",
+        "effect": "SHUTTLE_SERVICE",
+        "title": "Baumschulenweg <> Treptower Park",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2634"
+        },
+        "periods": [
+          {
+            "id": "11",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-23T08:00:00+00:00",
+            "dateEnd": "2026-10-23T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "13",
+            "title": "S8",
+            "link": "https://sbahn.berlin/fahren/s8/"
+          },
+          {
+            "id": "14",
+            "title": "S85",
+            "link": "https://sbahn.berlin/fahren/s85/"
+          },
+          {
+            "id": "15",
+            "title": "S9",
+            "link": "https://sbahn.berlin/fahren/s9/"
+          }
+        ]
+      },
+      {
+        "id": "1002",
+        "effect": "REPLACEMENT",
+        "title": "Grünau <> Ostkreuz",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2635"
+        },
+        "periods": [
+          {
+            "id": "12",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-24T08:00:00+00:00",
+            "dateEnd": "2026-10-24T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "13",
+            "title": "S8",
+            "link": "https://sbahn.berlin/fahren/s8/"
+          }
+        ]
+      },
+      {
+        "id": "1003",
+        "effect": "REPLACEMENT",
+        "title": "Alexanderplatz <> Treptower Park",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2636"
+        },
+        "periods": [
+          {
+            "id": "13",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-25T08:00:00+00:00",
+            "dateEnd": "2026-10-25T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "15",
+            "title": "S9",
+            "link": "https://sbahn.berlin/fahren/s9/"
+          }
+        ]
+      },
+      {
+        "id": "1004",
+        "effect": "REPLACEMENT",
+        "title": "Ostkreuz <> Frankfurter Allee",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2637"
+        },
+        "periods": [
+          {
+            "id": "14",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-26T08:00:00+00:00",
+            "dateEnd": "2026-10-26T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "13",
+            "title": "S8",
+            "link": "https://sbahn.berlin/fahren/s8/"
+          }
+        ]
+      },
+      {
+        "id": "1005",
+        "effect": "NO_STOP",
+        "title": "Plänterwald",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2638"
+        },
+        "periods": [
+          {
+            "id": "15",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-27T08:00:00+00:00",
+            "dateEnd": "2026-10-27T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "15",
+            "title": "S9",
+            "link": "https://sbahn.berlin/fahren/s9/"
+          }
+        ]
+      },
+      {
+        "id": "1006",
+        "effect": "REPLACEMENT",
+        "title": "Spindlersfeld <> Baumschulenweg",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2639"
+        },
+        "periods": [
+          {
+            "id": "16",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-28T08:00:00+00:00",
+            "dateEnd": "2026-10-28T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "17",
+            "title": "S47",
+            "link": "https://sbahn.berlin/fahren/s47/"
+          }
+        ]
+      },
+      {
+        "id": "1007",
+        "effect": "SPECIAL",
+        "title": "Streckensperrung Südost",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2640"
+        },
+        "periods": [
+          {
+            "id": "17",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-29T08:00:00+00:00",
+            "dateEnd": "2026-10-29T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "15",
+            "title": "S9",
+            "link": "https://sbahn.berlin/fahren/s9/"
+          }
+        ]
+      },
+      {
+        "id": "1008",
+        "effect": "SPECIAL",
+        "title": "Streckensperrung Südost",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2641"
+        },
+        "periods": [
+          {
+            "id": "18",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-30T08:00:00+00:00",
+            "dateEnd": "2026-10-30T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "17",
+            "title": "S47",
+            "link": "https://sbahn.berlin/fahren/s47/"
+          }
+        ]
+      },
+      {
+        "id": "1009",
+        "effect": "REPLACEMENT",
+        "title": "Wedding <> Gesundbrunnen",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2642"
+        },
+        "periods": [
+          {
+            "id": "19",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-10-31T08:00:00+00:00",
+            "dateEnd": "2026-10-31T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "5",
+            "title": "S41",
+            "link": "https://sbahn.berlin/fahren/s41/"
+          }
+        ]
+      },
+      {
+        "id": "1010",
+        "effect": "NO_STOP",
+        "title": "Kein Halt in Alexanderplatz in Fahrtrichtung Süden",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2640"
+        },
+        "periods": [
+          {
+            "id": "20",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-11-01T08:00:00+00:00",
+            "dateEnd": "2026-11-01T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "15",
+            "title": "S9",
+            "link": "https://sbahn.berlin/fahren/s9/"
+          }
+        ]
+      },
+      {
+        "id": "1011",
+        "effect": "NO_STOP",
+        "title": "Kein Halt in Plänterwald in Fahrtrichtung Norden",
+        "updated": "2026-10-20T10:00:00+00:00",
+        "task": {
+          "id": "2641"
+        },
+        "periods": [
+          {
+            "id": "21",
+            "title": "x",
+            "type": "DEFAULT",
+            "dateStart": "2026-11-02T08:00:00+00:00",
+            "dateEnd": "2026-11-02T14:00:00+00:00"
+          }
+        ],
+        "lines": [
+          {
+            "id": "15",
+            "title": "S9",
+            "link": "https://sbahn.berlin/fahren/s9/"
+          }
+        ]
+      }
+    ],
+    "lines": [
+      {
+        "id": "13",
+        "title": "S8"
+      },
+      {
+        "id": "14",
+        "title": "S85"
+      },
+      {
+        "id": "15",
+        "title": "S9"
+      },
+      {
+        "id": "17",
+        "title": "S47"
+      },
+      {
+        "id": "5",
+        "title": "S41"
+      }
+    ],
+    "stations": [
+      {
+        "id": "1",
+        "title": "S Plänterwald",
+        "consequences": [
+          {
+            "id": "1005"
+          }
+        ]
+      }
+    ]
+  }
+}

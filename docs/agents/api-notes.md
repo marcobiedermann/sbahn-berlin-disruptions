@@ -8,6 +8,7 @@ Unofficial, undocumented GraphQL endpoint: `POST https://api.sbahn.berlin/constr
 - A **Station** has `id` and `t3Id`. Schöneweide is `id` 66 / `t3Id` 150; `id` 150 is "S Sundgauer Straße". The script resolves stations by title, never by ID.
 - Station titles carry a prefix (`S `, `S+U `, `U `). "Schöneweide Betriebsbahnhof" is a different station.
 - `stations[].consequences` also links stations that are only mentioned in the "Alternative Fahrtmöglichkeit" text (e.g. consequence 3847 "Alexanderplatz <> Treptower Park" is linked to Schöneweide). The script therefore requires the station in the consequence title (ADR 0003).
+- Topology: `line(filter: { t3Id: $t3Id }) { title stations { title } }` returns a line's stations in route order (verified for S8, S85, S9, S41, S42 in November 2026; S9 is `t3Id` 15, `lines { t3Id title }` lists all). Ring lines S41 and S42 list the stations once without the closing stretch. `scripts/refresh-topology.sh` saves this as `data/sbahn-lines.json`.
 - Period `type` is `DEFAULT` (continuous) or `REPEATING_DAILY`. For daily periods `dateStart`/`dateEnd` give the date range plus the **Daily window** as time of day; `dateEnd` is the end of the last window (an overnight window ends on the next calendar day).
 - A consequence has `task { id }`. Its detail page is `https://sbahn.berlin/fahren/bauen-stoerung/bauen/<task.id>/auswirkung/<id>/`, also for `DISTURBANCE` (verified live October 2026; other path segments such as `stoerung` return 404). The script omits the link when `task` is absent.
 - Timestamps are UTC (`+00:00`).

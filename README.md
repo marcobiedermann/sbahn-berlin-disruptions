@@ -45,10 +45,11 @@ The watchlist is hardcoded in the workflow, so make it yours by forking:
    env:
      STATIONS: "Schöneweide,Westkreuz" # S-Bahn stations, comma-separated
      LINES: "S9,U2,Tram M10,Bus 160"   # line labels, comma-separated
+     SEGMENTS: "Schöneweide>Ostkreuz"  # S-Bahn rides "from>to", comma-separated
      DAYS: "14"                        # horizon in days, 1 to 14
    ```
 
-   - Stations are S-Bahn only and matched by name (no `S ` prefix needed). Lines use labels like `S9`, `U2`, `Tram M10`, `Bus 160`. At least one station or line is required; the lists are combined (union).
+   - Stations are S-Bahn only and matched by name (no `S ` prefix needed). Lines use labels like `S9`, `U2`, `Tram M10`, `Bus 160`. A segment (`from>to`) catches every consequence on any line that shares a stretch with that ride, e.g. the S9 replacement service between Baumschulenweg and Treptower Park for `Schöneweide>Ostkreuz`. At least one station, line or segment is required; the lists are combined (union).
    - Try your values locally first (see [Usage](#usage)): the script reports unknown or ambiguous names and lists suggestions.
 3. **Enable Actions** in the fork's *Actions* tab (scheduled workflows are off in forks by default). Under *Settings → Actions → General → Workflow permissions* choose *Read and write permissions* so the workflow can push `calendar.ics`.
 4. **Run it once:** *Actions → Update calendar → Run workflow*. After that it runs every 30 minutes. Adjust the `cron` line in the workflow to change the frequency.
@@ -85,7 +86,7 @@ This queries the live APIs and writes the feed to `/tmp/feed.ics`; import it int
 ## Usage
 
 ```bash
-scripts/build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <label> ...] [--days <n>] [--now <timestamp>] [--input-sbahn-berlin <api-response.json>] [--input-bvg <bvg-response.json>] [--api-url-sbahn-berlin <url>] [--api-url-bvg <url>]
+scripts/build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <label> ...] [--segment <from>><to> ...] [--days <n>] [--now <timestamp>] [--topology <lines.json>] [--input-sbahn-berlin <api-response.json>] [--input-bvg <bvg-response.json>] [--api-url-sbahn-berlin <url>] [--api-url-bvg <url>]
 ```
 
 | Flag        | Description                                                                    | Example                                    |
@@ -93,16 +94,28 @@ scripts/build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <la
 | `--input-sbahn-berlin`| Saved API response (JSON); if omitted, the live API is queried                 | `--input-sbahn-berlin tests/fixtures/api-response.json` |
 | `--api-url-sbahn-berlin`| GraphQL endpoint to query when `--input-sbahn-berlin` is absent                             | `--api-url-sbahn-berlin https://api.sbahn.berlin/construction-api/query` |
 | `--output`  | Path of the `.ics` feed to write (required)                                    | `--output calendar.ics`                    |
-| `--station` | Station name; repeatable. At least one `--station` or `--line` is required     | `--station Schöneweide --station Westkreuz` |
+| `--station` | Station name; repeatable. At least one `--station`, `--line` or `--segment` is required     | `--station Schöneweide --station Westkreuz` |
 | `--input-bvg` | Saved BVG response (JSON); if omitted, the live BVG API is queried | `--input-bvg tests/fixtures/bvg-response.json` |
 | `--api-url-bvg` | BVG endpoint to query when `--input-bvg` is absent | `--api-url-bvg https://www.bvg.de/disruption-reports-service/disruptions/v1/de` |
 | `--line`    | Line label, case-insensitive; repeatable. `S9` (S-Bahn), `U2` (U-Bahn), `"Tram M10"`, `"Bus 160"` | `--line S9 --line "Bus 160" --line "Bus 163"` |
+| `--segment` | S-Bahn ride `from>to`, undirected; repeatable. Matches every consequence sharing a stretch with it on any line (see below) | `--segment "Schöneweide>Ostkreuz"` |
+| `--topology` | Line topology file for segments (default `data/sbahn-lines.json`) | `--topology tests/fixtures/sbahn-lines.json` |
 | `--days`    | Horizon length in days from now (1 to 14, default `14`)                                 | `--days 7`                                 |
 | `--now`     | UTC timestamp to use as "now" (default: current time), for reproducible runs   | `--now 2026-10-22T12:00:00Z`               |
 
 A consequence is included if it affects any given station or any given line (union, each consequence appears once). Pass several stations or lines by repeating the flag.
 
 Stations are resolved by name, so you never need internal IDs. Matching ignores case and the `S `/`S+U `/`U ` prefix: `Schöneweide` matches `S Schöneweide` but not `S Schöneweide Betriebsbahnhof`. Lines match exactly. Only events overlapping the horizon (`--now` up to `--now` + `--days`) are written; an event that overlaps is kept in full, everything else is dropped. Unknown or ambiguous stations, unknown lines, invalid arguments, malformed input and API error responses make the script exit non-zero with a message (suggestions or the list of known lines where useful); the existing output file is never overwritten on failure.
+
+### Segments
+
+`--segment "Schöneweide>Ostkreuz"` resolves both stations against the committed topology (`data/sbahn-lines.json`: every S-Bahn line with its stations in route order). The ride's stretch is every station pair between them on any line serving both (S8 and S85 here). A consequence matches if its own stretch shares at least one station pair, whatever its line, so the S9 replacement service between Baumschulenweg and Treptower Park counts even though S9 does not stop at Ostkreuz. A consequence that only touches the ride at one station does not match; use `--station` for that. A single stop (`Halt entfällt`) matches if it lies on the ride. A title that names no known station is included with a "Strecke nicht ermittelt" note and a warning on stderr if one of its lines shares track with the ride. Ring lines (S41, S42) use the shorter way round. See [ADR 0004](docs/adr/0004-segments-match-by-shared-stretch.md).
+
+The topology rarely changes. Refresh it by hand and commit the result:
+
+```bash
+scripts/refresh-topology.sh
+```
 
 Example using the bundled fixture:
 

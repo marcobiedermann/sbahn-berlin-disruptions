@@ -1,0 +1,27 @@
+[
+  {
+    "title": "S8",
+    "ring": false,
+    "stations": ["S Zeuthen", "S Eichwalde", "S Grünau", "S Adlershof", "S Johannisthal", "S Schöneweide", "S Baumschulenweg", "S Plänterwald", "S Treptower Park", "S Ostkreuz", "S+U Frankfurter Allee"]
+  },
+  {
+    "title": "S85",
+    "ring": false,
+    "stations": ["S Grünbergallee", "S Altglienicke", "S Adlershof", "S Johannisthal", "S Schöneweide", "S Baumschulenweg", "S Plänterwald", "S Treptower Park", "S Ostkreuz", "S+U Frankfurter Allee"]
+  },
+  {
+    "title": "S9",
+    "ring": false,
+    "stations": ["S Adlershof", "S Johannisthal", "S Schöneweide", "S Baumschulenweg", "S Plänterwald", "S Treptower Park", "S+U Warschauer Straße", "S Ostbahnhof", "S+U Jannowitzbrücke", "S+U Alexanderplatz"]
+  },
+  {
+    "title": "S47",
+    "ring": false,
+    "stations": ["S Spindlersfeld", "S Baumschulenweg", "S+U Neukölln"]
+  },
+  {
+    "title": "S41",
+    "ring": true,
+    "stations": ["S+U Gesundbrunnen", "S+U Schönhauser Allee", "S Ostkreuz", "S Treptower Park", "S Sonnenallee", "S+U Wedding"]
+  }
+]

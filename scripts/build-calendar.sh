@@ -2,9 +2,11 @@
 # Builds an iCalendar feed of consequences for stations and lines.
 #
 # Usage: build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <label> ...]
-#                          [--days <n>] [--now <timestamp>]
+#                          [--segment <from>><to> ...] [--days <n>] [--now <timestamp>] [--topology <lines.json>]
 #                          [--input-sbahn-berlin <api-response.json>] [--input-bvg <api-response.json>]
-# Lines: S9 (S-Bahn Berlin); U2, "Tram M10", "Bus 160" (BVG). Stations are S-Bahn Berlin only.
+# Lines: S9 (S-Bahn Berlin); U2, "Tram M10", "Bus 160" (BVG). Stations and segments are S-Bahn Berlin only.
+# A segment ("Schöneweide>Ostkreuz") matches every consequence sharing a stretch with the ride, on any line;
+# it needs the line topology (--topology, default data/sbahn-lines.json, made by refresh-topology.sh).
 # Without --input-sbahn-berlin the S-Bahn Berlin GraphQL API is queried
 # (--api-url-sbahn-berlin and --api-url-bvg override the endpoints). --days accepts 1 to 14.
 #
@@ -33,6 +35,8 @@ input_bvg=""
 output=""
 lines=()
 stations=()
+segments=()
+topology="$(cd "$lib/../.." && pwd)/data/sbahn-lines.json"
 days=14
 now=""
 api_url_sbahn="https://api.sbahn.berlin/construction-api/query"
@@ -47,6 +51,8 @@ while [ $# -gt 0 ]; do
     --output) output="${2:?--output needs a value}"; shift 2 ;;
     --line) lines+=("${2:?--line needs a value}"); shift 2 ;;
     --station) stations+=("${2:?--station needs a value}"); shift 2 ;;
+    --segment) segments+=("${2:?--segment needs a value}"); shift 2 ;;
+    --topology) topology="${2:?--topology needs a value}"; shift 2 ;;
     --days) days="${2:?--days needs a value}"; shift 2 ;;
     --now) now="${2:?--now needs a value}"; shift 2 ;;
     --api-url-sbahn-berlin) api_url_sbahn="${2:?--api-url-sbahn-berlin needs a value}"; shift 2 ;;
@@ -57,12 +63,19 @@ done
 
 command -v jq >/dev/null || die "jq is required"
 [ -n "$output" ] || die "--output is required"
-[ "$((${#lines[@]} + ${#stations[@]}))" -gt 0 ] || die "at least one --station or --line is required"
+[ "$((${#lines[@]} + ${#stations[@]} + ${#segments[@]}))" -gt 0 ] || die "at least one --station, --line or --segment is required"
 [ -z "$input" ] || [ -f "$input" ] || die "input file not found: $input"
 [ -z "$input_bvg" ] || [ -f "$input_bvg" ] || die "input file not found: $input_bvg"
 [[ "$days" =~ ^[1-9][0-9]*$ ]] && [ "$days" -le 14 ] || die "--days must be an integer from 1 to 14, got: $days"
 [ -n "$now" ] || now="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 [[ "$now" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$ ]] || die "--now must be a UTC timestamp like 2026-10-22T12:00:00Z, got: $now"
+
+# Segments are "from>to"; split them into [from, to] pairs, whitespace trimmed.
+segment_pairs=()
+for segment in ${segments[@]+"${segments[@]}"}; do
+  [[ "$segment" =~ ^[^\>]+\>[^\>]+$ ]] || die "--segment must look like \"Schöneweide>Ostkreuz\", got: $segment"
+  segment_pairs+=("$(jq -n -c --arg s "$segment" '$s | split(">") | map(gsub("^ +| +$"; ""))')")
+done
 
 # Route each line to its operator by label. BVG labels are canonicalised ("bus 160" -> "Bus 160").
 sbahn_lines=()
@@ -120,10 +133,12 @@ JQ
 
 # Operators are only queried when the watchlist needs them.
 sbahn_events='[]'
-if [ "$((${#sbahn_lines[@]} + ${#stations[@]}))" -gt 0 ]; then
+if [ "$((${#sbahn_lines[@]} + ${#stations[@]} + ${#segments[@]}))" -gt 0 ]; then
   sbahn_events="$(build_sbahn_events "$api_url_sbahn" "$input" "$now" "$days" \
     "$(to_json_array ${sbahn_lines[@]+"${sbahn_lines[@]}"})" \
-    "$(to_json_array ${stations[@]+"${stations[@]}"})")"
+    "$(to_json_array ${stations[@]+"${stations[@]}"})" \
+    "$(if [ "${#segment_pairs[@]}" -gt 0 ]; then printf '%s\n' "${segment_pairs[@]}" | jq -s -c .; else echo '[]'; fi)" \
+    "$topology")"
 fi
 
 bvg_events='[]'

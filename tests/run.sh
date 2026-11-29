@@ -80,6 +80,26 @@ test_golden "multiple stations" lines-s9-s26 --station Schöneweide --station We
 # The API also links a station to consequences that only mention it in the alternative-route text; only titles naming the stop count.
 test_golden "station named in title only" station-title-match --station Schöneweide --input-sbahn-berlin "$root/tests/fixtures/api-response-station-alternative.json" --now 2026-10-26T12:00:00Z
 
+# Segments: a ride between two stations matches every consequence sharing a stretch with it, on any line.
+# Fixture cases: 1001 (Baumschulenweg <> Treptower Park, also on S9), 1002 pass-through and 1005 single stop match; 1007 has an unresolvable title on a touching line.
+# 1003 (alternative route only), 1004 (touches at Ostkreuz), 1006 (other stretch), 1008 (unresolvable, non-touching line) do not.
+segments_fixture="$root/tests/fixtures/api-response-segments.json"
+topology_fixture="$root/tests/fixtures/sbahn-lines.json"
+segment_args=(--input-sbahn-berlin "$segments_fixture" --topology "$topology_fixture" --now 2026-10-22T12:00:00Z)
+test_golden "segment Schöneweide>Ostkreuz" segment-schoeneweide-ostkreuz --segment "Schöneweide>Ostkreuz" "${segment_args[@]}"
+test_golden "segment is undirected" segment-schoeneweide-ostkreuz --segment "S Ostkreuz>schöneweide" "${segment_args[@]}"
+test_golden "segment and station match once" segment-schoeneweide-ostkreuz --segment "Schöneweide>Ostkreuz" --station Plänterwald "${segment_args[@]}"
+test_golden "segment on a ring line takes the shorter arc" segment-ring --segment "Sonnenallee>Gesundbrunnen" "${segment_args[@]}"
+# The committed topology is the default and must resolve the Segment Schöneweide>Ostkreuz.
+"$script" --segment "Schöneweide>Ostkreuz" --input-sbahn-berlin "$segments_fixture" --now 2026-10-22T12:00:00Z --output "$tmp/default-topology.ics" >/dev/null 2>&1
+if unfold "$tmp/default-topology.ics" | grep -q "SUMMARY:S8/S85/S9 · Baumschulenweg ⇄ Treptower Park"; then pass "committed topology resolves Schöneweide>Ostkreuz"; else fail "committed topology resolves Schöneweide>Ostkreuz"; fi
+
+failing_input="$segments_fixture" test_fails "segment with unknown station" 'unknown S-Bahn station "Nirgendwo"' --segment "Nirgendwo>Ostkreuz" --topology "$topology_fixture"
+failing_input="$segments_fixture" test_fails "segment with a BVG-only station" 'unknown S-Bahn station "Hermannplatz"' --segment "Schöneweide>Hermannplatz" --topology "$topology_fixture"
+failing_input="$segments_fixture" test_fails "segment without a shared line" "no line serves both Zeuthen and Alexanderplatz" --segment "Zeuthen>Alexanderplatz" --topology "$topology_fixture"
+failing_input="$segments_fixture" test_fails "segment needs two stations" "--segment must look like" --segment "Schöneweide" --topology "$topology_fixture"
+failing_input="$segments_fixture" test_fails "segment needs two different stations" "two different stations" --segment "Ostkreuz>S Ostkreuz" --topology "$topology_fixture"
+
 # BVG: lines are routed to the operator by label, items without a watched line or of another type are ignored.
 test_golden "BVG bus 160" bvg-bus-160 --line "Bus 160"
 test_golden "BVG bus 160 + 163 is one event for the shared item" bvg-bus-160-163 --line "Bus 160" --line "Bus 163"
@@ -111,7 +131,7 @@ test_fails "unknown line" "Known lines: S9, S26" --line S99
 test_fails "unknown station" "unknown station" --station Nirgendwo
 test_fails "near-miss station suggests candidates" "S Schöneweide" --station Schöneweid
 test_fails "ambiguous station" "U Ostkreuz" --station Ostkreuz
-test_fails "no stations or lines" "--station or --line"
+test_fails "no stations, lines or segments" "--station, --line or --segment"
 
 failing_input="$root/tests/fixtures/malformed.json" test_fails "malformed JSON" "not a valid API response" --line S9
 failing_input="$root/tests/fixtures/graphql-errors.json" test_fails "GraphQL error response" "Internal server error" --line S9
