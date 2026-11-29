@@ -149,7 +149,8 @@ case "$err" in *"not a valid BVG API response"*) pass "malformed BVG input: expl
 test_fails "invalid --now" "--now must be" --line S9 --now yesterday
 
 # Without --input the script fetches the API; a file:// URL stands in for the endpoint.
-"$script" --output "$tmp/fetched.ics" --api-url-sbahn-berlin "file://$fixture" --now "$default_now" --days 14 --line S9 >/dev/null 2>&1
+"$script" --output "$tmp/fetched.ics" --api-url-sbahn-berlin "file://$fixture" --now "$default_now" --days 14 --line S9 >/dev/null 2>"$tmp/fetch.err"
+if [ ! -s "$tmp/fetch.err" ]; then pass "successful fetch prints nothing to stderr"; else fail "successful fetch prints nothing to stderr (got: $(cat "$tmp/fetch.err"))"; fi
 if diff <(unfold "$tmp/fetched.ics") "$golden/line-s9.ics" >/dev/null; then pass "fetches API when --input is absent"; else fail "fetches API when --input is absent"; fi
 
 echo "previous feed" >"$tmp/keep.ics"

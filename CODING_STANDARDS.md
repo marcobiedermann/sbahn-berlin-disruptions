@@ -14,4 +14,4 @@ Adding a case:
 
 1. Reuse a fixture in `tests/fixtures/`, else add one.
 2. Add a `test_golden` (or `test_fails`) call in `tests/run.sh`.
-3. Generate the golden with `tests/regen-golden.sh <name> <script args>`, then review its diff by hand before committing.
+3. Generate the golden with `tests/regen-golden.sh <name> <script args>`, then review its diff by hand before committing. For another fixture, pass `--input-sbahn-berlin <file>` (and `--topology <file>` for segments): later flags win over the script's defaults.
