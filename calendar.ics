@@ -62,64 +62,15 @@ DESCRIPTION:Bus 163: Verlegung der Haltestelle Bohnsdorf Kirche um 140 Mete
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:3453-1392-20261127@sbahn-berlin-disruptions
-DTSTAMP:20261112T090501Z
-DTSTART;TZID=Europe/Berlin:20261127T214500
-DTEND;TZID=Europe/Berlin:20261130T013000
-SUMMARY:S46/S8 · Zeuthen ⇄ Baumschulenweg · Ersatzverkehr
-DESCRIPTION:Zeitraum: bis morgen 01:30 Uhr\nLinien: S46\, S8\nBahnhöfe: S 
- Baumschulenweg\, S Zeuthen\nDetails: https://sbahn.berlin/fahren/bauen-sto
- erung/bauen/2634/auswirkung/3453/\nMehr: https://sbahn.berlin/fahren/s46/\
- , https://sbahn.berlin/fahren/s8/\nStand: 2026-11-12T09:05:01Z
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:3454-1392-20261127@sbahn-berlin-disruptions
-DTSTAMP:20261112T091000Z
-DTSTART;TZID=Europe/Berlin:20261127T214500
-DTEND;TZID=Europe/Berlin:20261130T013000
-SUMMARY:S47 · Spindlersfeld ⇄ Baumschulenweg · Ersatzverkehr
-DESCRIPTION:Zeitraum: bis morgen 01:30 Uhr\nLinien: S47\nBahnhöfe: S Spind
- lersfeld\, S Baumschulenweg\nDetails: https://sbahn.berlin/fahren/bauen-st
- oerung/bauen/2634/auswirkung/3454/\nMehr: https://sbahn.berlin/fahren/s47/
- \nStand: 2026-11-12T09:10:00Z
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:3455-1392-20261127@sbahn-berlin-disruptions
-DTSTAMP:20261112T092501Z
-DTSTART;TZID=Europe/Berlin:20261127T214500
-DTEND;TZID=Europe/Berlin:20261130T013000
-SUMMARY:S85/S9 · Grünbergallee ⇄ Baumschulenweg · Ersatzverkehr
-DESCRIPTION:Zeitraum: bis morgen 01:30 Uhr\nLinien: S85\, S9\nBahnhöfe: S 
- Baumschulenweg\, S Grünbergallee\nDetails: https://sbahn.berlin/fahren/ba
- uen-stoerung/bauen/2634/auswirkung/3455/\nMehr: https://sbahn.berlin/fahre
- n/s85/\, https://sbahn.berlin/fahren/s9/\nStand: 2026-11-12T09:25:01Z
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
-UID:3456-1392-20261127@sbahn-berlin-disruptions
-DTSTAMP:20261023T085001Z
-DTSTART;TZID=Europe/Berlin:20261127T214500
-DTEND;TZID=Europe/Berlin:20261130T013000
-SUMMARY:S8/S85/S9 · Baumschulenweg ⇄ Treptower Park · Pendelverkehr
-DESCRIPTION:Zeitraum: bis morgen 01:30 Uhr\nLinien: S8\, S85\, S9\nBahnhöf
- e: S Baumschulenweg\, S Treptower Park\nDetails: https://sbahn.berlin/fahr
- en/bauen-stoerung/bauen/2634/auswirkung/3456/\nMehr: https://sbahn.berlin/
- fahren/s8/\, https://sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahre
- n/s9/\nStand: 2026-10-23T08:50:01Z
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:4019-1395-20261130@sbahn-berlin-disruptions
 DTSTAMP:20261022T134501Z
 DTSTART;TZID=Europe/Berlin:20261130T040000
 DTEND;TZID=Europe/Berlin:20261204T013000
 SUMMARY:S46 · Schöneweide · Zugangebot geändert
-DESCRIPTION:Zeitraum: morgen\, 04:00 Uhr bis 04.12 (Fr) 01:30 Uhr\nLinien: 
- S46\nBahnhöfe: S Schöneweide\nDetails: https://sbahn.berlin/fahren/bauen
- -stoerung/bauen/2636/auswirkung/4019/\nMehr: https://sbahn.berlin/fahren/s
- 46/\nStand: 2026-10-22T13:45:01Z
+DESCRIPTION:Zeitraum: bis 04.12 (Fr) 01:30 Uhr\nLinien: S46\nBahnhöfe: S S
+ chöneweide\nDetails: https://sbahn.berlin/fahren/bauen-stoerung/bauen/263
+ 6/auswirkung/4019/\nMehr: https://sbahn.berlin/fahren/s46/\nStand: 2026-10
+ -22T13:45:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -128,12 +79,12 @@ DTSTAMP:20261117T114001Z
 DTSTART;TZID=Europe/Berlin:20261201T220000
 DTEND;TZID=Europe/Berlin:20261202T013000
 SUMMARY:🌙 S42/S8/S85/S41 · Treptower Park ⇄ Ostkreuz · Pendelverkehr
-DESCRIPTION:Zeitraum: 01.12 (Di) 22:00 Uhr bis 02.12 (Mi) 01:30 Uhr\nLinien
- : S42\, S8\, S85\, S41\nBahnhöfe: S Ostkreuz\, S Treptower Park\nDetails:
-  https://sbahn.berlin/fahren/bauen-stoerung/bauen/3236/auswirkung/4192/\nM
- ehr: https://sbahn.berlin/fahren/s42/\, https://sbahn.berlin/fahren/s8/\, 
- https://sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s41/\nStand
- : 2026-11-17T11:40:01Z
+DESCRIPTION:Zeitraum: morgen\, 22:00 Uhr bis 02.12 (Mi) 01:30 Uhr\nLinien: 
+ S42\, S8\, S85\, S41\nBahnhöfe: S Ostkreuz\, S Treptower Park\nDetails: h
+ ttps://sbahn.berlin/fahren/bauen-stoerung/bauen/3236/auswirkung/4192/\nMeh
+ r: https://sbahn.berlin/fahren/s42/\, https://sbahn.berlin/fahren/s8/\, ht
+ tps://sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s41/\nStand: 
+ 2026-11-17T11:40:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
