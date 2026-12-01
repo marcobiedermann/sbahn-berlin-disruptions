@@ -39,12 +39,12 @@ DTSTAMP:20261117T114001Z
 DTSTART;TZID=Europe/Berlin:20261201T220000
 DTEND;TZID=Europe/Berlin:20261202T013000
 SUMMARY:🌙 S42/S8/S85/S41 · Treptower Park ⇄ Ostkreuz · Pendelverkehr
-DESCRIPTION:Zeitraum: morgen\, 22:00 Uhr bis 02.12 (Mi) 01:30 Uhr\nLinien: 
- S42\, S8\, S85\, S41\nBahnhöfe: S Ostkreuz\, S Treptower Park\nDetails: h
- ttps://sbahn.berlin/fahren/bauen-stoerung/bauen/3236/auswirkung/4192/\nMeh
- r: https://sbahn.berlin/fahren/s42/\, https://sbahn.berlin/fahren/s8/\, ht
- tps://sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s41/\nStand: 
- 2026-11-17T11:40:01Z
+DESCRIPTION:Zeitraum: heute\, 22:00 Uhr bis morgen 01:30 Uhr\nLinien: S42\,
+  S8\, S85\, S41\nBahnhöfe: S Ostkreuz\, S Treptower Park\nDetails: https:
+ //sbahn.berlin/fahren/bauen-stoerung/bauen/3236/auswirkung/4192/\nMehr: ht
+ tps://sbahn.berlin/fahren/s42/\, https://sbahn.berlin/fahren/s8/\, https:/
+ /sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s41/\nStand: 2026-
+ 11-17T11:40:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -54,11 +54,11 @@ DTSTART;TZID=Europe/Berlin:20261202T213000
 DTEND;TZID=Europe/Berlin:20261203T013000
 SUMMARY:S41/S42 · Schönhauser Allee ⇄ Treptower Park · Zugangebot geä
  ndert
-DESCRIPTION:Zeitraum: 02.12 (Mi) 21:30 Uhr bis 03.12 (Do) 01:30 Uhr\nLinien
- : S41\, S42\nBahnhöfe: S+U Schönhauser Allee\, S Treptower Park\nDetails
- : https://sbahn.berlin/fahren/bauen-stoerung/bauen/3042/auswirkung/4024/\n
- Mehr: https://sbahn.berlin/fahren/s41/\, https://sbahn.berlin/fahren/s42/\
- nStand: 2026-10-23T06:40:01Z
+DESCRIPTION:Zeitraum: morgen\, 21:30 Uhr bis 03.12 (Do) 01:30 Uhr\nLinien: 
+ S41\, S42\nBahnhöfe: S+U Schönhauser Allee\, S Treptower Park\nDetails: 
+ https://sbahn.berlin/fahren/bauen-stoerung/bauen/3042/auswirkung/4024/\nMe
+ hr: https://sbahn.berlin/fahren/s41/\, https://sbahn.berlin/fahren/s42/\nS
+ tand: 2026-10-23T06:40:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
