@@ -22,6 +22,33 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:HIM_FREETEXT_357299-20260821@sbahn-berlin-disruptions
+DTSTAMP:20261201T094509Z
+DTSTART;VALUE=DATE:20260821
+DTEND;VALUE=DATE:20260822
+SUMMARY:Bus 160/163 · Haltestelle verlegt
+DESCRIPTION:Bus 160\, 163: Verlegung der Haltestellen Hermann-Dorner-Allee 
+ um ungefähr 200 Meter an den bisherigen Standort James-Franck-Str.. Grund
+ : Neuer Standort noch im Bau.\nZeitraum: 21.08.2026 20:39 – unbefristet\
+ nLinien: Bus 160\, Bus 163\nHaltestelle: Hermann-Dorner-Allee\nMehr: https
+ ://www.bvg.de/de/verbindungen/stoerungsmeldungen\nStand: 2026-12-01T09:45:
+ 09Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:HIM_FREETEXT_369877-20261026@sbahn-berlin-disruptions
+DTSTAMP:20261201T091212Z
+DTSTART;VALUE=DATE:20261026
+DTEND;VALUE=DATE:20261027
+SUMMARY:Bus 160/164/165/N60/N65 · Haltestelle verlegt
+DESCRIPTION:Bus 160\, 165\, N60: Verlegung der Haltestelle S Schöneweide u
+ m 100 Meter weiter in bzw. entgegen der Fahrtrichtung.\nZeitraum: 26.10.20
+ 26 06:00 – unbefristet\nLinien: Bus 160\, Bus 164\, Bus 165\, Bus N60\, 
+ Bus N65\nHaltestelle: S Schöneweide Bhf\nMehr: https://www.bvg.de/de/verb
+ indungen/stoerungsmeldungen\nStand: 2026-12-01T09:12:12Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:4019-1395-20261130@sbahn-berlin-disruptions
 DTSTAMP:20261022T134501Z
 DTSTART;TZID=Europe/Berlin:20261130T040000
@@ -34,31 +61,17 @@ DESCRIPTION:Zeitraum: bis 04.12 (Fr) 01:30 Uhr\nLinien: S46\nBahnhöfe: S S
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:4192-1504-20261201@sbahn-berlin-disruptions
-DTSTAMP:20261117T114001Z
-DTSTART;TZID=Europe/Berlin:20261201T220000
-DTEND;TZID=Europe/Berlin:20261202T013000
-SUMMARY:🌙 S42/S8/S85/S41 · Treptower Park ⇄ Ostkreuz · Pendelverkehr
-DESCRIPTION:Zeitraum: heute\, 22:00 Uhr bis morgen 01:30 Uhr\nLinien: S42\,
-  S8\, S85\, S41\nBahnhöfe: S Ostkreuz\, S Treptower Park\nDetails: https:
- //sbahn.berlin/fahren/bauen-stoerung/bauen/3236/auswirkung/4192/\nMehr: ht
- tps://sbahn.berlin/fahren/s42/\, https://sbahn.berlin/fahren/s8/\, https:/
- /sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s41/\nStand: 2026-
- 11-17T11:40:01Z
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:4024-1466-20261202@sbahn-berlin-disruptions
 DTSTAMP:20261023T064001Z
 DTSTART;TZID=Europe/Berlin:20261202T213000
 DTEND;TZID=Europe/Berlin:20261203T013000
 SUMMARY:S41/S42 · Schönhauser Allee ⇄ Treptower Park · Zugangebot geä
  ndert
-DESCRIPTION:Zeitraum: morgen\, 21:30 Uhr bis 03.12 (Do) 01:30 Uhr\nLinien: 
- S41\, S42\nBahnhöfe: S+U Schönhauser Allee\, S Treptower Park\nDetails: 
- https://sbahn.berlin/fahren/bauen-stoerung/bauen/3042/auswirkung/4024/\nMe
- hr: https://sbahn.berlin/fahren/s41/\, https://sbahn.berlin/fahren/s42/\nS
- tand: 2026-10-23T06:40:01Z
+DESCRIPTION:Zeitraum: heute\, 21:30 Uhr bis morgen 01:30 Uhr\nLinien: S41\,
+  S42\nBahnhöfe: S+U Schönhauser Allee\, S Treptower Park\nDetails: https
+ ://sbahn.berlin/fahren/bauen-stoerung/bauen/3042/auswirkung/4024/\nMehr: h
+ ttps://sbahn.berlin/fahren/s41/\, https://sbahn.berlin/fahren/s42/\nStand:
+  2026-10-23T06:40:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
