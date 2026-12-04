@@ -49,28 +49,16 @@ DESCRIPTION:Bus 160\, 165\, N60: Verlegung der Haltestelle S Schöneweide u
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
-UID:4019-1395-20261130@sbahn-berlin-disruptions
-DTSTAMP:20261022T134501Z
-DTSTART;TZID=Europe/Berlin:20261130T040000
-DTEND;TZID=Europe/Berlin:20261204T013000
-SUMMARY:S46 · Schöneweide · Zugangebot geändert
-DESCRIPTION:Zeitraum: bis morgen 01:30 Uhr\nLinien: S46\nBahnhöfe: S Schö
- neweide\nDetails: https://sbahn.berlin/fahren/bauen-stoerung/bauen/2636/au
- swirkung/4019/\nMehr: https://sbahn.berlin/fahren/s46/\nStand: 2026-10-22T
- 13:45:01Z
-TRANSP:TRANSPARENT
-END:VEVENT
-BEGIN:VEVENT
 UID:3960-1468-20261204@sbahn-berlin-disruptions
 DTSTAMP:20261113T125001Z
 DTSTART;TZID=Europe/Berlin:20261204T214500
 DTEND;TZID=Europe/Berlin:20261207T013000
 SUMMARY:S46/S47 · Schöneweide ⇄ Neukölln · Ersatzverkehr
-DESCRIPTION:Zeitraum: morgen\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: 
- S46\, S47\nBahnhöfe: S+U Neukölln\, S Schöneweide\nDetails: https://sba
- hn.berlin/fahren/bauen-stoerung/bauen/3044/auswirkung/3960/\nMehr: https:/
- /sbahn.berlin/fahren/s46/\, https://sbahn.berlin/fahren/s47/\nStand: 2026-
- 11-13T12:50:01Z
+DESCRIPTION:Zeitraum: heute\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: S
+ 46\, S47\nBahnhöfe: S+U Neukölln\, S Schöneweide\nDetails: https://sbah
+ n.berlin/fahren/bauen-stoerung/bauen/3044/auswirkung/3960/\nMehr: https://
+ sbahn.berlin/fahren/s46/\, https://sbahn.berlin/fahren/s47/\nStand: 2026-1
+ 1-13T12:50:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -79,11 +67,11 @@ DTSTAMP:20261120T080541Z
 DTSTART;TZID=Europe/Berlin:20261204T214500
 DTEND;TZID=Europe/Berlin:20261207T013000
 SUMMARY:S8/S85/S9 · Schöneweide ⇄ Treptower Park · Ersatzverkehr
-DESCRIPTION:Zeitraum: morgen\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: 
- S8\, S85\, S9\nBahnhöfe: S Schöneweide\, S Treptower Park\nDetails: http
- s://sbahn.berlin/fahren/bauen-stoerung/bauen/3044/auswirkung/3961/\nMehr: 
- https://sbahn.berlin/fahren/s8/\, https://sbahn.berlin/fahren/s85/\, https
- ://sbahn.berlin/fahren/s9/\nStand: 2026-11-20T08:05:41Z
+DESCRIPTION:Zeitraum: heute\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: S
+ 8\, S85\, S9\nBahnhöfe: S Schöneweide\, S Treptower Park\nDetails: https
+ ://sbahn.berlin/fahren/bauen-stoerung/bauen/3044/auswirkung/3961/\nMehr: h
+ ttps://sbahn.berlin/fahren/s8/\, https://sbahn.berlin/fahren/s85/\, https:
+ //sbahn.berlin/fahren/s9/\nStand: 2026-11-20T08:05:41Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -92,10 +80,10 @@ DTSTAMP:20261023T090501Z
 DTSTART;TZID=Europe/Berlin:20261204T214500
 DTEND;TZID=Europe/Berlin:20261207T013000
 SUMMARY:S8 · Grünau ⇄ Schöneweide · Kein Zugverkehr
-DESCRIPTION:Zeitraum: morgen\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: 
- S8\nBahnhöfe: S Grünau\, S Schöneweide\nDetails: https://sbahn.berlin/f
- ahren/bauen-stoerung/bauen/3044/auswirkung/4027/\nMehr: https://sbahn.berl
- in/fahren/s8/\nStand: 2026-10-23T09:05:01Z
+DESCRIPTION:Zeitraum: heute\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: S
+ 8\nBahnhöfe: S Grünau\, S Schöneweide\nDetails: https://sbahn.berlin/fa
+ hren/bauen-stoerung/bauen/3044/auswirkung/4027/\nMehr: https://sbahn.berli
+ n/fahren/s8/\nStand: 2026-10-23T09:05:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -104,11 +92,11 @@ DTSTAMP:20261023T091001Z
 DTSTART;TZID=Europe/Berlin:20261204T214500
 DTEND;TZID=Europe/Berlin:20261207T013000
 SUMMARY:S85/S9 · Flughafen BER ⇄ Schöneweide · Zugangebot geändert
-DESCRIPTION:Zeitraum: morgen\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: 
- S85\, S9\nBahnhöfe: S Flughafen BER\, S Schöneweide\nDetails: https://sb
- ahn.berlin/fahren/bauen-stoerung/bauen/3044/auswirkung/4028/\nMehr: https:
- //sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s9/\nStand: 2026-
- 10-23T09:10:01Z
+DESCRIPTION:Zeitraum: heute\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: S
+ 85\, S9\nBahnhöfe: S Flughafen BER\, S Schöneweide\nDetails: https://sba
+ hn.berlin/fahren/bauen-stoerung/bauen/3044/auswirkung/4028/\nMehr: https:/
+ /sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s9/\nStand: 2026-1
+ 0-23T09:10:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -117,10 +105,10 @@ DTSTAMP:20261023T091501Z
 DTSTART;TZID=Europe/Berlin:20261204T214500
 DTEND;TZID=Europe/Berlin:20261207T013000
 SUMMARY:S46 · Schöneweide → Grünau · Zugangebot geändert
-DESCRIPTION:Zeitraum: morgen\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: 
- S46\nBahnhöfe: S Grünau\, S Schöneweide\nDetails: https://sbahn.berlin/
- fahren/bauen-stoerung/bauen/3044/auswirkung/4029/\nMehr: https://sbahn.ber
- lin/fahren/s46/\nStand: 2026-10-23T09:15:01Z
+DESCRIPTION:Zeitraum: heute\, 21:45 Uhr bis 07.12 (Mo) 01:30 Uhr\nLinien: S
+ 46\nBahnhöfe: S Grünau\, S Schöneweide\nDetails: https://sbahn.berlin/f
+ ahren/bauen-stoerung/bauen/3044/auswirkung/4029/\nMehr: https://sbahn.berl
+ in/fahren/s46/\nStand: 2026-10-23T09:15:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
