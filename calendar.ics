@@ -49,6 +49,30 @@ DESCRIPTION:Bus 160\, 165\, N60: Verlegung der Haltestelle S Schöneweide u
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
+UID:4435-1547-20261209@sbahn-berlin-disruptions
+DTSTAMP:20261208T070013Z
+DTSTART;TZID=Europe/Berlin:20261209T204500
+DTEND;TZID=Europe/Berlin:20261210T013000
+SUMMARY:S8 · Treptower Park ⇄ Greifswalder Straße · Kein Zugverkehr
+DESCRIPTION:Zeitraum: morgen\, 20:45 Uhr bis 10.12 (Do) 01:30 Uhr\nLinien: 
+ S8\nBahnhöfe: S Greifswalder Straße\, S Treptower Park\nDetails: https:/
+ /sbahn.berlin/fahren/bauen-stoerung/bauen/3415/auswirkung/4435/\nMehr: htt
+ ps://sbahn.berlin/fahren/s8/\nStand: 2026-12-08T07:00:13Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4436-1547-20261209@sbahn-berlin-disruptions
+DTSTAMP:20261208T071001Z
+DTSTART;TZID=Europe/Berlin:20261209T204500
+DTEND;TZID=Europe/Berlin:20261210T013000
+SUMMARY:S85 · Flughafen BER ⇄ Frohnau · Besonderheit
+DESCRIPTION:Zeitraum: morgen\, 20:45 Uhr bis 10.12 (Do) 01:30 Uhr\nLinien: 
+ S85\nBahnhöfe: S Flughafen BER\, S Frohnau\nDetails: https://sbahn.berlin
+ /fahren/bauen-stoerung/bauen/3415/auswirkung/4436/\nMehr: https://sbahn.be
+ rlin/fahren/s85/\nStand: 2026-12-08T07:10:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
 UID:4269-1520-20261209@sbahn-berlin-disruptions
 DTSTAMP:20261120T091501Z
 DTSTART;TZID=Europe/Berlin:20261209T220000
