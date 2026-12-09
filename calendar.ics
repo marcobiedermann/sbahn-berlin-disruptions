@@ -54,10 +54,10 @@ DTSTAMP:20261208T070013Z
 DTSTART;TZID=Europe/Berlin:20261209T204500
 DTEND;TZID=Europe/Berlin:20261210T013000
 SUMMARY:S8 · Treptower Park ⇄ Greifswalder Straße · Kein Zugverkehr
-DESCRIPTION:Zeitraum: morgen\, 20:45 Uhr bis 10.12 (Do) 01:30 Uhr\nLinien: 
- S8\nBahnhöfe: S Greifswalder Straße\, S Treptower Park\nDetails: https:/
- /sbahn.berlin/fahren/bauen-stoerung/bauen/3415/auswirkung/4435/\nMehr: htt
- ps://sbahn.berlin/fahren/s8/\nStand: 2026-12-08T07:00:13Z
+DESCRIPTION:Zeitraum: heute\, 20:45 Uhr bis morgen 01:30 Uhr\nLinien: S8\nB
+ ahnhöfe: S Greifswalder Straße\, S Treptower Park\nDetails: https://sbah
+ n.berlin/fahren/bauen-stoerung/bauen/3415/auswirkung/4435/\nMehr: https://
+ sbahn.berlin/fahren/s8/\nStand: 2026-12-08T07:00:13Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -66,10 +66,10 @@ DTSTAMP:20261208T071001Z
 DTSTART;TZID=Europe/Berlin:20261209T204500
 DTEND;TZID=Europe/Berlin:20261210T013000
 SUMMARY:S85 · Flughafen BER ⇄ Frohnau · Besonderheit
-DESCRIPTION:Zeitraum: morgen\, 20:45 Uhr bis 10.12 (Do) 01:30 Uhr\nLinien: 
- S85\nBahnhöfe: S Flughafen BER\, S Frohnau\nDetails: https://sbahn.berlin
- /fahren/bauen-stoerung/bauen/3415/auswirkung/4436/\nMehr: https://sbahn.be
- rlin/fahren/s85/\nStand: 2026-12-08T07:10:01Z
+DESCRIPTION:Zeitraum: heute\, 20:45 Uhr bis morgen 01:30 Uhr\nLinien: S85\n
+ Bahnhöfe: S Flughafen BER\, S Frohnau\nDetails: https://sbahn.berlin/fahr
+ en/bauen-stoerung/bauen/3415/auswirkung/4436/\nMehr: https://sbahn.berlin/
+ fahren/s85/\nStand: 2026-12-08T07:10:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
@@ -78,11 +78,11 @@ DTSTAMP:20261120T091501Z
 DTSTART;TZID=Europe/Berlin:20261209T220000
 DTEND;TZID=Europe/Berlin:20261210T013000
 SUMMARY:🌙 S85/S9 · Flughafen BER ⇄ Schöneweide · Taktänderung
-DESCRIPTION:Zeitraum: morgen\, 22:00 Uhr bis 10.12 (Do) 01:30 Uhr\nLinien: 
- S85\, S9\nBahnhöfe: S Flughafen BER\, S Schöneweide\nDetails: https://sb
- ahn.berlin/fahren/bauen-stoerung/bauen/3273/auswirkung/4269/\nMehr: https:
- //sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s9/\nStand: 2026-
- 11-20T09:15:01Z
+DESCRIPTION:Zeitraum: heute\, 22:00 Uhr bis morgen 01:30 Uhr\nLinien: S85\,
+  S9\nBahnhöfe: S Flughafen BER\, S Schöneweide\nDetails: https://sbahn.b
+ erlin/fahren/bauen-stoerung/bauen/3273/auswirkung/4269/\nMehr: https://sba
+ hn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s9/\nStand: 2026-11-20
+ T09:15:01Z
 TRANSP:TRANSPARENT
 END:VEVENT
 BEGIN:VEVENT
