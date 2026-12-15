@@ -48,4 +48,16 @@ DESCRIPTION:Bus 160\, 165\, N60: Verlegung der Haltestelle S Schöneweide u
  toerungsmeldungen\nStand: 2026-12-01T09:12:12Z
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:4230-1513-20261216@sbahn-berlin-disruptions
+DTSTAMP:20261119T104001Z
+DTSTART;TZID=Europe/Berlin:20261216T220000
+DTEND;TZID=Europe/Berlin:20261217T013000
+SUMMARY:🌙 S8/S85 · Treptower Park · Zugangebot geändert
+DESCRIPTION:Zeitraum: morgen\, 22:00 Uhr bis 17.12 (Do) 01:30 Uhr\nLinien: 
+ S8\, S85\nBahnhöfe: S Treptower Park\nDetails: https://sbahn.berlin/fahre
+ n/bauen-stoerung/bauen/3248/auswirkung/4230/\nMehr: https://sbahn.berlin/f
+ ahren/s8/\, https://sbahn.berlin/fahren/s85/\nStand: 2026-11-19T10:40:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
