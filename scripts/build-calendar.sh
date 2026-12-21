@@ -3,12 +3,13 @@
 #
 # Usage: build-calendar.sh --output <feed.ics> [--station <name> ...] [--line <label> ...]
 #                          [--segment <from>><to> ...] [--days <n>] [--now <timestamp>] [--topology <lines.json>]
-#                          [--input-sbahn-berlin <api-response.json>] [--input-bvg <api-response.json>]
+#                          [--input-sbahn-berlin <api-response.json>] [--input-bvg <api-response.json>] [--debug]
 # Lines: S9 (S-Bahn Berlin); U2, "Tram M10", "Bus 160" (BVG). Stations and segments are S-Bahn Berlin only.
 # A segment ("Schöneweide>Ostkreuz") matches every consequence sharing a stretch with the ride, on any line;
 # it needs the line topology (--topology, default data/sbahn-lines.json, made by refresh-topology.sh).
 # Without --input-sbahn-berlin the S-Bahn Berlin GraphQL API is queried
 # (--api-url-sbahn-berlin and --api-url-bvg override the endpoints). --days accepts 1 to 14.
+# --debug prints the HTTP status, headers and body start of a failed S-Bahn Berlin API request.
 #
 # Sections, in file order (this file is the orchestrator; Operator adapters live in lib/):
 #   argument parsing and validation  -> then "Route each line" (label -> operator)
@@ -38,6 +39,7 @@ stations=()
 segments=()
 topology="$(cd "$lib/../.." && pwd)/data/sbahn-lines.json"
 days=14
+debug=0
 now=""
 api_url_sbahn="https://api.sbahn.berlin/construction-api/query"
 api_url_bvg="https://www.bvg.de/disruption-reports-service/disruptions/v1/de"
@@ -54,6 +56,7 @@ while [ $# -gt 0 ]; do
     --segment) segments+=("${2:?--segment needs a value}"); shift 2 ;;
     --topology) topology="${2:?--topology needs a value}"; shift 2 ;;
     --days) days="${2:?--days needs a value}"; shift 2 ;;
+    --debug) debug=1; shift ;;
     --now) now="${2:?--now needs a value}"; shift 2 ;;
     --api-url-sbahn-berlin) api_url_sbahn="${2:?--api-url-sbahn-berlin needs a value}"; shift 2 ;;
     --api-url-bvg) api_url_bvg="${2:?--api-url-bvg needs a value}"; shift 2 ;;

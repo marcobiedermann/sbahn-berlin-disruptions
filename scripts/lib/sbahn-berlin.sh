@@ -80,7 +80,7 @@ read -r -d '' segment_def <<'JQ' || true
 JQ
 
 fetch_sbahn() {
-  local api_url="$1" out="$2" graphql_query request
+  local api_url="$1" out="$2" graphql_query request headers status
   command -v curl >/dev/null || die "curl is required"
   # shellcheck disable=SC2016 # $language is a GraphQL variable, not a shell one
   graphql_query='query Consequences($language: Language!) {
@@ -94,7 +94,9 @@ fetch_sbahn() {
     stations { id title consequences { id } }
   }'
   request="$(jq -n -c --arg query "$graphql_query" '{query: $query, variables: {language: "GERMAN"}}')"
-  curl --silent --show-error --fail --location --max-time 30 --retry 2 --retry-delay 5 \
+  headers="$(mktemp)"
+  # No --fail: on an HTTP error the status, headers and body are needed to see why (--debug).
+  status="$(curl --silent --show-error --location --max-time 30 --retry 2 --retry-delay 5 \
     --request POST "$api_url" \
     --header 'content-type: application/json' \
     --header 'accept: application/json' \
@@ -102,7 +104,20 @@ fetch_sbahn() {
     --header 'referer: https://sbahn.berlin/' \
     --header 'user-agent: Mozilla/5.0 (compatible; sbahn-berlin-disruptions)' \
     --data "$request" \
-    --output "$out" || die "could not fetch $api_url"
+    --dump-header "$headers" \
+    --output "$out" --write-out '%{http_code}')" || { rm -f "$headers"; die "could not fetch $api_url"; }
+  if [[ "$status" =~ ^[45] ]]; then
+    echo "debug: HTTP $status from $api_url" >&2
+    if [ "${debug:-0}" = 1 ]; then
+      echo "debug: response headers:" >&2
+      tr -d '\r' < "$headers" | sed 's/^/debug:   /' >&2
+      echo "debug: response body (first 40 lines):" >&2
+      head -n 40 "$out" | sed 's/^/debug:   /' >&2
+    fi
+    rm -f "$headers"
+    die "could not fetch $api_url (HTTP $status)"
+  fi
+  rm -f "$headers"
 }
 
 build_sbahn_events() {

@@ -2,7 +2,7 @@ name: Update calendar
 
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "0 * * * *"
   workflow_dispatch:
 
 permissions:
@@ -36,7 +36,7 @@ jobs:
           add_args --station "$STATIONS"
           add_args --line "$LINES"
           add_args --segment "$SEGMENTS"
-          scripts/build-calendar.sh --output calendar.ics --days "$DAYS" "${args[@]}"
+          scripts/build-calendar.sh --output calendar.ics --days "$DAYS" --debug "${args[@]}"
 
       - name: Commit changes
         run: |

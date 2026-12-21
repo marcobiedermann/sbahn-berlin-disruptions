@@ -6,7 +6,7 @@ Builds an iCalendar feed of public transport (ÖPNV) disruptions in Berlin for t
 
 ```mermaid
 flowchart LR
-    Cron["GitHub Actions scheduler<br/>every 30 min / manual dispatch"] --> WF["update-calendar.yml<br/>reads STATIONS, LINES, DAYS"]
+    Cron["GitHub Actions scheduler<br/>every hour / manual dispatch"] --> WF["update-calendar.yml<br/>reads STATIONS, LINES, DAYS"]
     WF --> Script["scripts/build-calendar.sh"]
     SB[("S-Bahn Berlin<br/>GraphQL API")] -->|fetch| Script
     BVG[("BVG disruption<br/>service")] -->|fetch| Script
@@ -16,7 +16,7 @@ flowchart LR
     URL -->|"subscribe, refreshed<br/>every few hours"| GCal["Google Calendar"]
 ```
 
-1. **Scheduler:** a GitHub Actions workflow runs every 30 minutes (or on manual dispatch).
+1. **Scheduler:** a GitHub Actions workflow runs every hour (or on manual dispatch).
 2. **Fetch:** the script queries only the operators the watchlist needs (S-Bahn Berlin, BVG). If any query fails, the run fails and the existing feed is kept.
 3. **Transform:** consequences touching a watched station or line and overlapping the horizon become iCalendar events (see [Events](#events)).
 4. **Commit:** the workflow commits `calendar.ics` to `main` only when it changed.
@@ -52,7 +52,7 @@ The watchlist is hardcoded in the workflow, so make it yours by forking:
    - Stations are S-Bahn only and matched by name (no `S ` prefix needed). Lines use labels like `S9`, `U2`, `Tram M10`, `Bus 160`. A segment (`from>to`) catches every consequence on any line that shares a stretch with that ride, e.g. the S9 replacement service between Baumschulenweg and Treptower Park for `Schöneweide>Ostkreuz`. At least one station, line or segment is required; the lists are combined (union).
    - Try your values locally first (see [Usage](#usage)): the script reports unknown or ambiguous names and lists suggestions.
 3. **Enable Actions** in the fork's *Actions* tab (scheduled workflows are off in forks by default). Under *Settings → Actions → General → Workflow permissions* choose *Read and write permissions* so the workflow can push `calendar.ics`.
-4. **Run it once:** *Actions → Update calendar → Run workflow*. After that it runs every 30 minutes. Adjust the `cron` line in the workflow to change the frequency.
+4. **Run it once:** *Actions → Update calendar → Run workflow*. After that it runs every hour. Adjust the `cron` line in the workflow to change the frequency.
 5. **Subscribe** in Google Calendar (*Other calendars → From URL*) with your own URL:
 
    ```
