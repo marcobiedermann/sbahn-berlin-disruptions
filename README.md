@@ -1,5 +1,8 @@
 # Berlin ÖPNV Disruptions Calendar
 
+> [!WARNING]
+> **Known issue:** since 17 Dec 2026 the scheduled update fails, because the S-Bahn Berlin API blocks GitHub-hosted runners with a MYRA bot check (HTTP 503). `calendar.ics` may be out of date until this is resolved. See [#39](https://github.com/marcobiedermann/sbahn-berlin-disruptions/issues/39).
+
 Builds an iCalendar feed of public transport (ÖPNV) disruptions in Berlin for the stations and lines you care about, covering S-Bahn Berlin and BVG (bus, tram, U-Bahn), so you can subscribe to it in Google Calendar.
 
 ## How it works
