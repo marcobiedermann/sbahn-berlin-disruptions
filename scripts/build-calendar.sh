@@ -21,6 +21,7 @@
 #   lib/bvg.sh            build_bvg_events (paging, HTML-to-text, open-ended items)
 # Adapter interface: arguments in, events JSON array on stdout, die on any failure.
 # shellcheck disable=SC2154 # jq_common comes from lib/common.sh
+# shellcheck disable=SC2034 # debug is read by lib/sbahn-berlin.sh
 set -euo pipefail
 
 lib="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib"
