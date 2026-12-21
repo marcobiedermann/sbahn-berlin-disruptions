@@ -91,16 +91,17 @@ fetch_bvg() {
 }
 
 build_bvg_events() {
-  local api_url="$1" saved="$2" now="$3" days="$4" wanted="$5" input page acc
-  input="$(mktemp)"
-  page="$(mktemp)"
-  acc="$(mktemp)"
-  trap 'rm -f "$input" "$page" "$acc"' EXIT
+  local api_url="$1" saved="$2" now="$3" days="$4" wanted="$5"
+  # Not local: the EXIT trap runs after this function has returned.
+  bvg_input="$(mktemp)"
+  bvg_page="$(mktemp)"
+  bvg_acc="$(mktemp)"
+  trap 'rm -f "$bvg_input" "$bvg_page" "$bvg_acc"' EXIT
   if [ -n "$saved" ]; then
     jq -e '.elements | type == "array"' "$saved" >/dev/null 2>&1 || die "input is not a valid BVG API response"
-    cp "$saved" "$input"
+    cp "$saved" "$bvg_input"
   else
-    fetch_bvg "$api_url" "$input" "$page" "$acc"
+    fetch_bvg "$api_url" "$bvg_input" "$bvg_page" "$bvg_acc"
   fi
-  TZ=Europe/Berlin jq -c --argjson wanted "$wanted" --arg now "$now" --argjson days "$days" "$jq_common$jq_bvg" "$input"
+  TZ=Europe/Berlin jq -c --argjson wanted "$wanted" --arg now "$now" --argjson days "$days" "$jq_common$jq_bvg" "$bvg_input"
 }
