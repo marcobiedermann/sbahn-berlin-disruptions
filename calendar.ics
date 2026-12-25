@@ -48,4 +48,157 @@ DESCRIPTION:Bus 160\, 165\, N60: Verlegung der Haltestelle S Schöneweide u
  toerungsmeldungen\nStand: 2026-12-01T09:12:12Z
 TRANSP:TRANSPARENT
 END:VEVENT
+BEGIN:VEVENT
+UID:4284-1522-20270106@sbahn-berlin-disruptions
+DTSTAMP:20261223T073501Z
+DTSTART;TZID=Europe/Berlin:20270106T213000
+DTEND;TZID=Europe/Berlin:20270107T013000
+SUMMARY:S8/S85/S9 · Schöneweide ⇄ Ostkreuz · Ersatzverkehr
+DESCRIPTION:Zeitraum: 06.01.2027 (Mi) 21:30 Uhr bis 07.01.2027 (Do) 01:30 U
+ hr\nLinien: S8\, S85\, S9\nBahnhöfe: S Schöneweide\, S Ostkreuz\nDetails
+ : https://sbahn.berlin/fahren/bauen-stoerung/bauen/3288/auswirkung/4284/\n
+ Mehr: https://sbahn.berlin/fahren/s8/\, https://sbahn.berlin/fahren/s85/\,
+  https://sbahn.berlin/fahren/s9/\nStand: 2026-12-23T07:35:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4285-1522-20270106@sbahn-berlin-disruptions
+DTSTAMP:20261223T073501Z
+DTSTART;TZID=Europe/Berlin:20270106T213000
+DTEND;TZID=Europe/Berlin:20270107T013000
+SUMMARY:S41/S42 · Ostkreuz ⇄ Neukölln · Ersatzverkehr
+DESCRIPTION:Zeitraum: 06.01.2027 (Mi) 21:30 Uhr bis 07.01.2027 (Do) 01:30 U
+ hr\nLinien: S41\, S42\nBahnhöfe: S+U Neukölln\, S Ostkreuz\nDetails: htt
+ ps://sbahn.berlin/fahren/bauen-stoerung/bauen/3288/auswirkung/4285/\nMehr:
+  https://sbahn.berlin/fahren/s41/\, https://sbahn.berlin/fahren/s42/\nStan
+ d: 2026-12-23T07:35:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4459-1522-20270106@sbahn-berlin-disruptions
+DTSTAMP:20261209T130001Z
+DTSTART;TZID=Europe/Berlin:20270106T213000
+DTEND;TZID=Europe/Berlin:20270107T013000
+SUMMARY:S46/S47 · Schöneweide ⇄ Baumschulenweg (Südkreuz) · Kein Zugv
+ erkehr
+DESCRIPTION:Zeitraum: 06.01.2027 (Mi) 21:30 Uhr bis 07.01.2027 (Do) 01:30 U
+ hr\nLinien: S46\, S47\nBahnhöfe: S Schöneweide\nDetails: https://sbahn.b
+ erlin/fahren/bauen-stoerung/bauen/3288/auswirkung/4459/\nMehr: https://sba
+ hn.berlin/fahren/s46/\, https://sbahn.berlin/fahren/s47/\nStand: 2026-12-0
+ 9T13:00:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4460-1522-20270106@sbahn-berlin-disruptions
+DTSTAMP:20261209T122501Z
+DTSTART;TZID=Europe/Berlin:20270106T213000
+DTEND;TZID=Europe/Berlin:20270107T013000
+SUMMARY:S47 · Spindlersfeld ⇄ Schöneweide · Zugangebot geändert
+DESCRIPTION:Zeitraum: 06.01.2027 (Mi) 21:30 Uhr bis 07.01.2027 (Do) 01:30 U
+ hr\nLinien: S47\nBahnhöfe: S Spindlersfeld\, S Schöneweide\nDetails: htt
+ ps://sbahn.berlin/fahren/bauen-stoerung/bauen/3288/auswirkung/4460/\nMehr:
+  https://sbahn.berlin/fahren/s47/\nStand: 2026-12-09T12:25:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4463-1522-20270106@sbahn-berlin-disruptions
+DTSTAMP:20261209T130448Z
+DTSTART;TZID=Europe/Berlin:20270106T213000
+DTEND;TZID=Europe/Berlin:20270107T013000
+SUMMARY:S8 · Grünau ⇄ Schöneweide · Kein Zugverkehr
+DESCRIPTION:Zeitraum: 06.01.2027 (Mi) 21:30 Uhr bis 07.01.2027 (Do) 01:30 U
+ hr\nLinien: S8\nBahnhöfe: S Grünau\, S Schöneweide\nDetails: https://sb
+ ahn.berlin/fahren/bauen-stoerung/bauen/3288/auswirkung/4463/\nMehr: https:
+ //sbahn.berlin/fahren/s8/\nStand: 2026-12-09T13:04:48Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4464-1522-20270106@sbahn-berlin-disruptions
+DTSTAMP:20261209T130533Z
+DTSTART;TZID=Europe/Berlin:20270106T213000
+DTEND;TZID=Europe/Berlin:20270107T013000
+SUMMARY:S85 · Flughafen BER ⇄ Schöneweide · Zugangebot geändert
+DESCRIPTION:Zeitraum: 06.01.2027 (Mi) 21:30 Uhr bis 07.01.2027 (Do) 01:30 U
+ hr\nLinien: S85\nBahnhöfe: S Flughafen BER\, S Schöneweide\nDetails: htt
+ ps://sbahn.berlin/fahren/bauen-stoerung/bauen/3288/auswirkung/4464/\nMehr:
+  https://sbahn.berlin/fahren/s85/\nStand: 2026-12-09T13:05:33Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4286-1523-20270107@sbahn-berlin-disruptions
+DTSTAMP:20261223T082501Z
+DTSTART;TZID=Europe/Berlin:20270107T213000
+DTEND;TZID=Europe/Berlin:20270108T013000
+SUMMARY:S85/S9 · Grünbergallee ⇄ Schöneweide · Ersatzverkehr
+DESCRIPTION:Zeitraum: 07.01.2027 (Do) 21:30 Uhr bis 08.01.2027 (Fr) 01:30 U
+ hr\nLinien: S85\, S9\nBahnhöfe: S Schöneweide\, S Grünbergallee\nDetail
+ s: https://sbahn.berlin/fahren/bauen-stoerung/bauen/3289/auswirkung/4286/\
+ nMehr: https://sbahn.berlin/fahren/s85/\, https://sbahn.berlin/fahren/s9/\
+ nStand: 2026-12-23T08:25:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4287-1523-20270107@sbahn-berlin-disruptions
+DTSTAMP:20261223T081001Z
+DTSTART;TZID=Europe/Berlin:20270107T213000
+DTEND;TZID=Europe/Berlin:20270108T013000
+SUMMARY:S46/S8 · Grünau ⇄ Schöneweide · Ersatzverkehr
+DESCRIPTION:Zeitraum: 07.01.2027 (Do) 21:30 Uhr bis 08.01.2027 (Fr) 01:30 U
+ hr\nLinien: S46\, S8\nBahnhöfe: S Grünau\, S Schöneweide\nDetails: http
+ s://sbahn.berlin/fahren/bauen-stoerung/bauen/3289/auswirkung/4287/\nMehr: 
+ https://sbahn.berlin/fahren/s46/\, https://sbahn.berlin/fahren/s8/\nStand:
+  2026-12-23T08:10:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4288-1523-20270107@sbahn-berlin-disruptions
+DTSTAMP:20261223T081501Z
+DTSTART;TZID=Europe/Berlin:20270107T213000
+DTEND;TZID=Europe/Berlin:20270108T013000
+SUMMARY:S47 · Spindlersfeld ⇄ Schöneweide · Ersatzverkehr
+DESCRIPTION:Zeitraum: 07.01.2027 (Do) 21:30 Uhr bis 08.01.2027 (Fr) 01:30 U
+ hr\nLinien: S47\nBahnhöfe: S Spindlersfeld\, S Schöneweide\nDetails: htt
+ ps://sbahn.berlin/fahren/bauen-stoerung/bauen/3289/auswirkung/4288/\nMehr:
+  https://sbahn.berlin/fahren/s47/\nStand: 2026-12-23T08:15:01Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4472-1523-20270107@sbahn-berlin-disruptions
+DTSTAMP:20261210T074002Z
+DTSTART;TZID=Europe/Berlin:20270107T213000
+DTEND;TZID=Europe/Berlin:20270108T013000
+SUMMARY:S47 · Schöneweide ⇄ Südkreuz · Kein Zugverkehr
+DESCRIPTION:Zeitraum: 07.01.2027 (Do) 21:30 Uhr bis 08.01.2027 (Fr) 01:30 U
+ hr\nLinien: S47\nBahnhöfe: S Südkreuz\, S Schöneweide\nDetails: https:/
+ /sbahn.berlin/fahren/bauen-stoerung/bauen/3289/auswirkung/4472/\nMehr: htt
+ ps://sbahn.berlin/fahren/s47/\nStand: 2026-12-10T07:40:02Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4476-1523-20270107@sbahn-berlin-disruptions
+DTSTAMP:20261210T094503Z
+DTSTART;TZID=Europe/Berlin:20270107T213000
+DTEND;TZID=Europe/Berlin:20270108T013000
+SUMMARY:S8/S85/S9 · Baumschulenweg ⇄ Treptower Park · Taktänderung
+DESCRIPTION:Zeitraum: 07.01.2027 (Do) 21:30 Uhr bis 08.01.2027 (Fr) 01:30 U
+ hr\nLinien: S8\, S85\, S9\nBahnhöfe: S Baumschulenweg\, S Treptower Park\
+ nDetails: https://sbahn.berlin/fahren/bauen-stoerung/bauen/3289/auswirkung
+ /4476/\nMehr: https://sbahn.berlin/fahren/s8/\, https://sbahn.berlin/fahre
+ n/s85/\, https://sbahn.berlin/fahren/s9/\nStand: 2026-12-10T09:45:03Z
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:4478-1523-20270107@sbahn-berlin-disruptions
+DTSTAMP:20261210T094503Z
+DTSTART;TZID=Europe/Berlin:20270107T213000
+DTEND;TZID=Europe/Berlin:20270108T013000
+SUMMARY:S8/S85 · Bornholmer Straße → Treptower Park · Zugangebot geän
+ dert
+DESCRIPTION:Zeitraum: 07.01.2027 (Do) 21:30 Uhr bis 08.01.2027 (Fr) 01:30 U
+ hr\nLinien: S8\, S85\nBahnhöfe: S Bornholmer Straße\, S Treptower Park\n
+ Details: https://sbahn.berlin/fahren/bauen-stoerung/bauen/3289/auswirkung/
+ 4478/\nMehr: https://sbahn.berlin/fahren/s8/\, https://sbahn.berlin/fahren
+ /s85/\nStand: 2026-12-10T09:45:03Z
+TRANSP:TRANSPARENT
+END:VEVENT
 END:VCALENDAR
